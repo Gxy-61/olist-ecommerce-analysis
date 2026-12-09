@@ -1,0 +1,32 @@
+model Model
+	culture: zh-CN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: zh-CN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["order_fact","customer_rfm","order_items","products"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table order_fact
+ref table DateTableTemplate_83cf8e84-0588-42fa-8f93-50e9b32cfd35
+ref table LocalDateTable_a2746fed-3930-405f-a0c6-2e2c1b677fda
+ref table LocalDateTable_d942e562-405e-4919-b508-1eebae7b5fa2
+ref table LocalDateTable_017c2a62-87a3-4492-bacd-fc78ecb8200b
+ref table LocalDateTable_d29296d8-6c13-410c-a2c3-37a88884d3a7
+ref table LocalDateTable_7ec68c0a-ad30-4823-ae56-de5308438db8
+ref table LocalDateTable_3065aeff-bba1-45cb-80c5-b0cd18f866ce
+ref table customer_rfm
+ref table LocalDateTable_b578ee21-b567-46d2-8dc5-fe871850f096
+ref table order_items
+ref table LocalDateTable_843d714a-4e04-469f-857e-545f1b84f740
+ref table products
+ref table DateTable
+
+ref cultureInfo zh-CN
+

@@ -1,0 +1,56 @@
+relationship c5615724-a8c8-4e22-b6e4-f7845d446daa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: order_fact.order_purchase_timestamp
+	toColumn: LocalDateTable_a2746fed-3930-405f-a0c6-2e2c1b677fda.Date
+
+relationship 2dde8208-9743-4966-b360-1d5e7fd63dd5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: order_fact.order_approved_at
+	toColumn: LocalDateTable_d942e562-405e-4919-b508-1eebae7b5fa2.Date
+
+relationship 57a4206e-e9b8-4679-9888-c238c60d81a8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: order_fact.order_delivered_carrier_date
+	toColumn: LocalDateTable_017c2a62-87a3-4492-bacd-fc78ecb8200b.Date
+
+relationship d7de9b71-c54a-4344-918a-4c001c5ce24f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: order_fact.order_delivered_customer_date
+	toColumn: LocalDateTable_d29296d8-6c13-410c-a2c3-37a88884d3a7.Date
+
+relationship bf11da6e-95ef-413a-a5a3-aaf1b42e6934
+	joinOnDateBehavior: datePartOnly
+	fromColumn: order_fact.order_estimated_delivery_date
+	toColumn: LocalDateTable_7ec68c0a-ad30-4823-ae56-de5308438db8.Date
+
+relationship ed088305-2e1b-4994-8a74-b4367ec8dc08
+	joinOnDateBehavior: datePartOnly
+	fromColumn: order_fact.purchase_month
+	toColumn: LocalDateTable_3065aeff-bba1-45cb-80c5-b0cd18f866ce.Date
+
+relationship def1d28c-d4e7-4ae4-bba0-42a32e4c36fe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: customer_rfm.last_purchase
+	toColumn: LocalDateTable_b578ee21-b567-46d2-8dc5-fe871850f096.Date
+
+relationship AutoDetected_4ccb63cb-4183-4d36-840e-91240416d57c
+	fromColumn: order_fact.customer_unique_id
+	toColumn: customer_rfm.customer_unique_id
+
+relationship 285609f1-ee03-48aa-b766-ba10412e5302
+	joinOnDateBehavior: datePartOnly
+	fromColumn: order_items.shipping_limit_date
+	toColumn: LocalDateTable_843d714a-4e04-469f-857e-545f1b84f740.Date
+
+relationship AutoDetected_416237fb-88cb-44db-9c60-dd939b264947
+	fromColumn: order_items.order_id
+	toColumn: order_fact.order_id
+
+relationship AutoDetected_ee0e4637-7051-4791-9ada-84d94f29da89
+	fromColumn: order_items.product_id
+	toColumn: products.product_id
+
+relationship 1843765c-ec13-f6e5-e691-722013759707
+	fromColumn: order_fact.purchase_date
+	toColumn: DateTable.Date
+

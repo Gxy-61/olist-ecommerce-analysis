@@ -1,0 +1,116 @@
+table LocalDateTable_a2746fed-3930-405f-a0c6-2e2c1b677fda
+	isHidden
+	showAsVariationsOnly
+	lineageTag: 797908f9-a63c-4221-aac0-8b2b697809f1
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: e8cdfd06-624a-4f2a-ac4e-67ecee4da774
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column 年 = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 234d288f-16ef-4659-956c-ec526c6e19f2
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cbc6eec3-fc6b-4506-bc14-41c9dc3be02c
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column 月份 = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: e4a61119-5eb2-4d09-9292-36008ae17b9d
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e7f347a1-efa7-48e7-bc58-702f6729a4cf
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column 季度 = "季度 " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: d03be11b-471a-4a15-a0b2-8562be79e1a3
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column 日 = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d4e6707a-0cc5-407b-b3d5-2d9975f6a3f8
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 日期层次结构
+		lineageTag: 4664e166-eafa-4910-937e-b2a701b378db
+
+		level 年
+			lineageTag: ab8d5048-d083-4b4e-9379-04dabede4e89
+			column: 年
+
+		level 季度
+			lineageTag: eb0323f2-d293-4687-8676-e471ef0b71f8
+			column: 季度
+
+		level 月份
+			lineageTag: 1cdeda0b-076e-4b18-9c71-afa27f13c600
+			column: 月份
+
+		level 日
+			lineageTag: bb4d2b56-a057-4309-9141-60fb638892ca
+			column: 日
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_a2746fed-3930-405f-a0c6-2e2c1b677fda = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('order_fact'[order_purchase_timestamp])), 1, 1), Date(Year(MAX('order_fact'[order_purchase_timestamp])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+

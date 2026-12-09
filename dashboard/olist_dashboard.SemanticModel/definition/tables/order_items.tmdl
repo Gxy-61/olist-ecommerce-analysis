@@ -1,0 +1,120 @@
+table order_items
+	lineageTag: 3fd63cc1-e54e-436c-b135-90219c982030
+
+	/// 用于商品和品类切片的已送达订单商品销售额。
+	measure 品类商品销售额 =
+			CALCULATE(
+			    SUM('order_items'[price]),
+			    'order_fact'[order_status] = "delivered"
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 商品分析
+		lineageTag: ea91cfff-73c1-4b69-b5ec-22dc05109943
+
+	/// 用于商品和品类切片的已送达订单数量。
+	measure 品类订单量 =
+			CALCULATE(
+			    DISTINCTCOUNT('order_items'[order_id]),
+			    'order_fact'[order_status] = "delivered"
+			)
+		formatString: #,##0
+		displayFolder: 商品分析
+		lineageTag: 46fdb500-7c91-4bcb-b519-aac94fdd7df3
+
+	/// 用于商品和品类切片的已送达商品明细行数量。
+	measure 品类商品销量 =
+			CALCULATE(
+			    COUNTROWS('order_items'),
+			    'order_fact'[order_status] = "delivered"
+			)
+		formatString: #,##0
+		displayFolder: 商品分析
+		lineageTag: 8ebb92f4-1ece-452b-b048-5829dd701d87
+
+	/// 当前筛选中的品类销售额降序排名。
+	measure 品类销售额排名 = VAR _sales = [品类商品销售额] RETURN IF(NOT ISBLANK(_sales), RANKX(ALLSELECTED('products'[category_name]), ROUND([品类商品销售额], 2), ROUND(_sales, 2), DESC, DENSE))
+		formatString: #,##0
+		displayFolder: 商品分析
+		lineageTag: 053d801e-2a8a-46bc-aa7b-29b6513f7c15
+
+	column order_id
+		dataType: string
+		lineageTag: 72d3dea8-1b42-4cb1-9408-96092d258960
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 30b701b1-9308-4dbc-ba61-fab61de9045c
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 008f0f4b-c7b3-452d-9e31-0badd74e33f2
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 167208a9-138a-416b-8b83-45a877000323
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5e10ec55-7d51-4007-93eb-020fcb51fc46
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+		variation Variation
+			isDefault
+			relationship: 285609f1-ee03-48aa-b766-ba10412e5302
+			defaultHierarchy: LocalDateTable_843d714a-4e04-469f-857e-545f1b84f740.日期层次结构
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: 358e19be-43e2-47b7-b5d0-b14db33e69be
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: edf61151-9501-4360-800d-b91b7501f595
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition order_items = m
+		mode: import
+		source =
+				let
+				  源 = Csv.Document(File.Contents("D:\DataAnalysis\Projects\olist-ecommerce-analysis\data\raw\olist_order_items_dataset.csv"), [Delimiter = ",", Columns = 7, QuoteStyle = QuoteStyle.None]),
+				  已提升标题 = Table.PromoteHeaders(源, [PromoteAllScalars = true]),
+				  已更改列类型 = Table.TransformColumnTypes(已提升标题, {{"order_id", type text}, {"order_item_id", Int64.Type}, {"product_id", type text}, {"seller_id", type text}, {"shipping_limit_date", type datetime}, {"price", type number}, {"freight_value", type number}}, "zh-Hans")
+				in
+				  已更改列类型
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
