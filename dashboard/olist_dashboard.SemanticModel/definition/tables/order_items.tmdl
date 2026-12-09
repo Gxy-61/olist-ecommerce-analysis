@@ -31,11 +31,31 @@ table order_items
 		displayFolder: 商品分析
 		lineageTag: 8ebb92f4-1ece-452b-b048-5829dd701d87
 
-	/// 当前筛选中的品类销售额降序排名。
-	measure 品类销售额排名 = VAR _sales = [品类商品销售额] RETURN IF(NOT ISBLANK(_sales), RANKX(ALLSELECTED('products'[category_name]), ROUND([品类商品销售额], 2), ROUND(_sales, 2), DESC, DENSE))
+	/// 按所选品类的商品销售额降序排名，仅在品类明细行显示。
+	measure 品类销售额排名 =
+			VAR _sales = [品类商品销售额]
+			RETURN
+			    IF(
+			        ISINSCOPE('products'[category_name]) && NOT ISBLANK(_sales),
+			        RANKX(
+			            ALLSELECTED('products'[category_name]),
+			            ROUND([品类商品销售额], 2),
+			            ROUND(_sales, 2),
+			            DESC,
+			            DENSE
+			        )
+			    )
 		formatString: #,##0
 		displayFolder: 商品分析
 		lineageTag: 053d801e-2a8a-46bc-aa7b-29b6513f7c15
+
+	/// 显示当前筛选范围内销售额排名前十的品类；并列名次同时显示。
+	measure 前十品类销售额 =
+			VAR _rank = [品类销售额排名]
+			RETURN IF(NOT ISBLANK(_rank) && _rank <= 10, [品类商品销售额])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 商品分析
+		lineageTag: 6326a7a4-099f-48d4-a342-4ad66ddbcfdf
 
 	column order_id
 		dataType: string
