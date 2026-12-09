@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist 巴西电商经营分析</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23122f32'/%3E%3Cpath d='M7 7v18h18M11 20l5-5 4 2 5-7' fill='none' stroke='%238ce0cb' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#f2f6f5;--panel:#fff;--ink:#142c32;--muted:#466166;--line:#d8e3e1;--teal:#08796f;--pale:#e3f2ec;--blue:#316696;--risk:#a64024;--warm:#faede6;--nav:#122f32;--focus:#1767bc;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}button,select{font:inherit;color:inherit}a{color:var(--teal);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}button,select,summary{cursor:pointer}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:1400px;margin-inline:auto;padding-inline:32px}.mast{background:var(--nav);color:white;border-bottom:3px solid #59b7a2}.mast .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:18px}.brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;font-weight:750}.brand svg{color:#8ce0cb}.brand small{color:#bbd6d1;font-size:12px;font-weight:500;white-space:nowrap}.mast nav{display:flex;gap:4px;flex-wrap:wrap}.mast nav a{padding:10px 13px;text-decoration:none;color:#dcece9;font-size:14px;border-radius:6px}.mast nav a:hover{background:#254447}.mast nav .repo{color:#a4e4d7}
+.intro{padding-top:32px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:22px}.caps,.index{font-size:12px;font-weight:800;color:var(--teal);font-family:system-ui,sans-serif}.caps span{font-size:11px}.intro h1{font-size:36px;line-height:1.2;margin:7px 0 9px;font-weight:850}.intro p,.section p{margin:0;color:var(--muted)}.stamp{border-left:2px solid var(--teal);padding:3px 0 3px 14px;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}.stamp strong{display:block;font-size:14px}.stamp span{color:var(--muted)}
+section{scroll-margin-top:16px}.section{padding:28px 0 34px;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.section-head h2{font-size:23px;line-height:1.3;margin:3px 0 0}.section-head p{font-size:13px}.controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.controls label{display:grid;font-size:12px;font-weight:700;gap:3px;color:var(--muted)}.controls select,.reset{background:var(--panel);border:1px solid #a9bebb;border-radius:6px;min-height:44px;padding:6px 10px;font-size:14px;max-width:100%}.reset{display:inline-flex;align-items:center;gap:7px}.reset:hover,.controls select:hover{border-color:var(--teal)}.reset svg{width:15px;height:15px}.scope{margin-bottom:14px!important;font-size:13px}.dot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:2px}
+.kpis,.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0}.metric{padding:13px 16px 12px;border-top:2px solid var(--teal)}.metric.risk{border-top-color:var(--risk)}.metric span,.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font:750 28px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:5px 0;overflow-wrap:anywhere}.metric.risk strong{color:var(--risk)}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid.lead{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.panel{padding:15px 17px;overflow:hidden}.panel h3{margin:0;font-size:16px}.panel p{font-size:12px;margin-top:3px}.panel .plot{margin-top:10px;min-width:0}.accent{margin:13px 0 0!important;padding:9px 12px;background:var(--pale);border-left:3px solid var(--teal);font-size:13px}.accent b{color:var(--teal)}.accent.risk{background:var(--warm);border-color:var(--risk)}.accent.risk b{color:var(--risk)}.wide{grid-column:1/-1}
+.chart{display:block;width:100%;overflow:visible}.chart text{font:11px system-ui,sans-serif;fill:var(--muted)}.chart .guide{stroke:#dbe5e2;stroke-width:1}.chart .line{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}.chart .line.risk{stroke:var(--risk)}.chart .point{fill:var(--teal);stroke:white;stroke-width:1.3}.chart .point.risk{fill:var(--risk)}.chart g:focus .point,.chart g:hover .point{stroke:var(--ink);stroke-width:2.3}.readout{min-height:23px;margin-top:2px!important;font-variant-numeric:tabular-nums}.bars{display:grid;gap:3px}.bar{display:grid;grid-template-columns:minmax(88px,1fr) minmax(60px,1.05fr) auto;align-items:center;text-align:left;background:transparent;border:0;border-radius:4px;padding:4px 3px;gap:8px;font-size:12px;min-height:44px}.bar:hover,.bar:focus-visible{background:var(--bg)}.bar span:first-child{overflow-wrap:anywhere}.bar b{font:650 12px system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.track{height:8px;border-radius:2px;background:#e9efed}.track i{display:block;height:100%;background:var(--teal);border-radius:inherit}.bar.blue i{background:var(--blue)}.bar.risk i{background:var(--risk)}.empty{padding:34px 0;color:var(--muted);text-align:center}
+.scroller{overflow:auto;margin-top:8px}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 10px;white-space:nowrap;border-bottom:1px solid #e5edeb}th:first-child,td:first-child{text-align:left}thead{background:#e9f2ef}th button{border:0;background:transparent;padding:0;font-weight:700;min-height:44px}details.method{margin-block:21px 32px;color:var(--muted);font-size:14px}summary{font-weight:750;color:var(--ink);min-height:44px;padding-block:10px}.method ul{padding-left:20px}.foot{border-top:1px solid var(--line);padding-block:18px 24px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.foot span{color:var(--muted)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.lead{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@media(max-width:760px){.wrap{padding-inline:16px}.mast .wrap,.intro{align-items:flex-start;flex-direction:column;gap:8px}.mast .wrap{padding-block:10px 5px}.mast nav a{padding:10px 7px}.intro{padding-top:20px}.intro h1{font-size:29px}.stamp{white-space:normal}.grid,.grid.lead{grid-template-columns:minmax(0,1fr)}.metric{padding:10px}.metric strong{font-size:20px}.panel{padding:12px}.section{padding-top:23px}}
+.controls,.controls label{min-width:0;max-width:100%}
+#category{width:17rem;max-width:100%;text-overflow:ellipsis}
+@media(max-width:380px){.metric strong{font-size:18px}.kpis,.grid{gap:9px}.mast nav{gap:0}.mast nav a{font-size:13px}}
+@media(max-width:420px){.metric strong.money{font-size:15px;white-space:nowrap}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+<a class="brand" href="#overview"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M8 15l4-4 3 3 5-6"/></svg> Olist <small>数据分析作品集</small></a>
+<nav aria-label="分析导航"><a href="#overview">经营</a><a href="#customers">客户</a><a href="#products">商品</a><a href="#delivery">物流</a><a class="repo" href="https://github.com/zhangzihan16888-arch/olist-ecommerce-analysis">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><div class="caps">OLIST / BRAZIL <span>　·　历史样本</span></div><h1>巴西电商经营分析</h1><p>从订单与销售，追踪到客户价值与履约表现。</p></div><div class="stamp"><strong id="date-label"></strong><span>下单日期 · 巴西雷亚尔（BRL）</span></div></div>
+<noscript>此看板需要浏览器启用 JavaScript。</noscript>
+<section class="section" id="overview">
+<div class="section-head"><div><h2>经营总览</h2></div><div class="controls">
+<label>下单月份<select id="month"><option value="">全部月份</option></select></label>
+<label>客户所在州<select id="state"><option value="">全部州</option></select></label>
+<button class="reset" id="reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 9 9 9.75 9.75 0 0 1-6.74-2.74L3 15m0 6v-6h6"/></svg>重置筛选</button>
+</div></div>
+<p class="scope dot" id="scope" aria-live="polite"></p>
+<div class="kpis" id="overview-kpis"></div>
+<div class="grid lead">
+<article class="panel"><h3>月度商品销售额</h3><p>按下单月 · 不含运费</p><div class="plot" id="sales-trend"></div></article>
+<article class="panel"><h3>各州销售额排名</h3><p>按客户所在州 · 至多显示前六</p><div class="plot" id="states"></div></article>
+</div>
+<p class="accent" id="state-note"></p>
+</section>
+<section class="section" id="customers">
+<div class="section-head"><div><h2>客户分析</h2><p>已送达客户的全期 RFM 快照。</p></div><div class="controls"><label>RFM 分层<select id="segment"><option value="">全部分层</option></select></label></div></div>
+<div class="kpis" id="rfm-kpis"></div>
+<div class="grid">
+<article class="panel"><h3>各层客户人数</h3><div class="plot" id="rfm-count"></div></article>
+<article class="panel"><h3>各层人均累计消费</h3><div class="plot" id="rfm-spend"></div></article>
+</div>
+<p class="accent" id="rfm-note"></p>
+</section>
+<section class="section" id="products">
+<div class="section-head"><div><h2>商品分析</h2><p>按全期已送达商品明细计算。</p></div><div class="controls"><label>商品品类<select id="category"><option value="">全部品类</option></select></label></div></div>
+<div class="kpis" id="product-kpis"></div>
+<div class="grid">
+<article class="panel"><h3>商品销售额 Top 10</h3><div class="plot" id="product-sales"></div></article>
+<article class="panel"><h3>商品销量 Top 10</h3><div class="plot" id="product-volume"></div></article>
+<details class="panel wide"><summary>品类明细与排序</summary><div class="scroller" tabindex="0" aria-label="可横向滚动的品类明细"><table>
+<caption class="sr">已送达订单品类明细</caption><thead><tr><th scope="col" data-sort="0"><button type="button">商品品类</button></th><th scope="col" data-sort="1"><button type="button">销售额（BRL）</button></th><th scope="col" data-sort="2"><button type="button">销量</button></th><th scope="col" data-sort="3"><button type="button">订单量</button></th></tr></thead><tbody id="product-table"></tbody>
+</table></div></details>
+</div>
+<p class="accent" id="product-note"></p>
+</section>
+<section class="section" id="delivery">
+<div class="section-head"><div><h2>物流与评价</h2></div><p id="logistics-scope"></p></div>
+<div class="kpis" id="logistics-kpis"></div>
+<div class="grid lead">
+<article class="panel"><h3>月度延迟率</h3><p>各月有效履约样本量可在图中查看</p><div class="plot" id="late-trend"></div></article>
+<article class="panel"><h3>准时与延迟订单评分</h3><p>有效评分 · 按订单等权 · 满分 5</p><div class="plot" id="ratings"></div></article>
+<details class="panel wide"><summary>各州配送表现</summary><div class="scroller" tabindex="0" aria-label="可横向滚动的各州配送明细"><table><caption class="sr">各州有效履约、延迟订单量、延迟率和平均配送天数</caption><thead><tr><th scope="col">州</th><th scope="col">有效履约</th><th scope="col">延迟订单</th><th scope="col">延迟率</th><th scope="col">平均配送天数</th></tr></thead><tbody id="delivery-table"></tbody></table></div></details>
+</div>
+<p class="accent risk" id="rating-note"></p>
+</section>
+<details class="method"><summary>数据来源与指标口径</summary><ul>
+<li>来源：<a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist 公开电商数据集</a>，金额均为 BRL。首尾月份可能不是整月。</li>
+<li>销售额取已送达订单的商品价格之和，不含运费；平均订单金额含运费。销量按已送达商品明细行计数。</li>
+<li>单个品类的订单量按订单去重。一个订单可包含多个品类，因此总订单量直接取已送达订单数，不加总各品类订单量。</li>
+<li>延迟率分母仅包含实际与预计送达日期均完整的已送达订单；评分组间差异仅描述关联，不代表因果。</li>
+<li>RFM 为项目的全期分层规则，“流失风险”不是流失预测。</li>
+</ul></details>
+<footer class="foot"><span>Olist 巴西电商经营分析 · 历史数据，不代表实时经营</span><a href="https://github.com/zhangzihan16888-arch/olist-ecommerce-analysis">项目源码与指标对账 ↗</a></footer>
+</main>
+<script type="application/json" id="data"><!-- OLIST_DATA --></script>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const [first,last] = data.dates;
+$("date-label").textContent = first.replaceAll("-",".")+" — "+last.replaceAll("-",".");
+const nf = new Intl.NumberFormat("en-US"), dec = new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const integer=v=>v==null?"—":nf.format(v), number=v=>v==null?"—":dec.format(v);
+const brl=v=>v==null?"—":"R$ "+number(v/100), pct=v=>v==null?"—":number(v*100)+"%";
+const div=(a,b)=>b?a/b:null, esc=v=>String(v).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[x]);
+const months=[];let y=Number(first.slice(0,4)), mm=Number(first.slice(5,7));
+while (true) {const key=y+"-"+String(mm).padStart(2,"0");if(key>last.slice(0,7))break;months.push(key);if(++mm===13){mm=1;y++}}
+const series=data.series.map(([month,state,...vals])=>({month,state,vals}));
+const product=data.products, order=["高价值客户","潜力客户","普通客户","流失风险客户"];
+const rfm=data.rfm.slice().sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0]));
+const states=[...new Set(series.map(r=>r.state))].sort();
+const fill=(id,values)=>values.forEach(v=>$(id).append(new Option(v,v)));
+fill("month",months);fill("state",states);fill("category",product.map(r=>r[0]));fill("segment",rfm.map(r=>r[0]));
+const sum=rs=>rs.reduce((acc,r)=>acc.map((v,i)=>v+r.vals[i]),Array(13).fill(0));
+const full=sum(series);
+const sortBy=(rows,index)=>rows.slice().sort((a,b)=>b[index]-a[index]||a[0].localeCompare(b[0]));
+const empty='<div class="empty">当前筛选无数据</div>';
+function cards(id,items){
+  $(id).innerHTML=items.map(([label,value,note,risk])=>'<div class="metric'+(risk?' risk':'')+'"><span>'+esc(label)+'</span><strong'+(value.startsWith("R$")?' class="money"':'')+'>'+esc(value)+'</strong><small>'+esc(note)+'</small></div>').join("");
+}
+function note(id,message){$(id).innerHTML="<b>全样本发现</b>　"+esc(message)}
+function bars(id,rows,format,{color="",baseline,choose}={}){
+  const node=$(id);
+  if(!rows.length){node.innerHTML=empty;return}
+  const limit=baseline??Math.max(1,...rows.map(r=>r[1]??0));
+  node.innerHTML='<div class="bars">'+rows.map(([name,val,style],i)=>{
+    const width=val==null?0:Math.min(100,Math.max(0,val/limit*100));
+    const body='<span>'+esc(name)+'</span><span class="track" aria-hidden="true"><i style="width:'+width+'%"></i></span><b>'+esc(format(val))+'</b>';
+    return choose?'<button type="button" class="bar '+(style||color)+'" data-index="'+i+'" aria-label="'+esc(name+" "+format(val))+'">'+body+'</button>':'<div class="bar '+(style||color)+'">'+body+'</div>';
+  }).join("")+"</div>";
+  if(choose)node.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>choose(rows[Number(btn.dataset.index)][0])));
+}
+function trend(id,points,{risk=false}={}){
+  const node=$(id), live=points.filter(p=>p.value!=null);
+  if(!live.length){node.innerHTML=empty;return}
+  const w=Math.max(266,Math.floor(node.clientWidth)), h=260, l=risk?44:55, r=14,t=16,b=39;
+  const axisMax=risk?Math.max(.1,Math.ceil(Math.max(...live.map(p=>p.value))*10)/10):Math.ceil(Math.max(1,...live.map(p=>p.value))/10000000)*10000000;
+  const x=i=>points.length===1?(w+l-r)/2:l+(w-l-r)*i/(points.length-1), yy=v=>h-b-(h-b-t)*v/axisMax;
+  const tick=v=>risk?Math.round(v*100)+"%":(v/100000000).toFixed(1)+"m";
+  const idx=new Set([0, points.length-1]);
+  const step=Math.max(1,Math.ceil(points.length/(w<400?4:7)));
+  for(let i=step;i<points.length-1;i+=step) if(points.length-1-i>=Math.ceil(step/2))idx.add(i);
+  const grid=Array.from({length:5},(_,i)=>{
+    const val=axisMax*i/4, py=yy(val);
+    return '<line class="guide" x1="'+l+'" x2="'+(w-r)+'" y1="'+py+'" y2="'+py+'"/><text x="'+(l-7)+'" y="'+(py+4)+'" text-anchor="end">'+tick(val)+'</text>';
+  }).join("");
+  const xlabels=points.map((p,i)=>{
+    if(!idx.has(i))return "";
+    const align=points.length===1?"middle":i===0?"start":i===points.length-1?"end":"middle";
+    return '<text x="'+x(i)+'" y="'+(h-13)+'" text-anchor="'+align+'">'+esc(p.label)+'</text>';
+  }).join("");
+  let path="", open=false;
+  const dots=points.map((p,i)=>{
+    if(p.value==null){open=false;return ""}
+    const px=x(i), py=yy(p.value);path+=(open?"L":"M")+px+" "+py+" ";open=true;
+    return '<g tabindex="0" role="button" aria-label="'+esc(p.detail)+'" data-index="'+i+'"><circle cx="'+px+'" cy="'+py+'" r="13" fill="transparent"/><circle class="point'+(risk?' risk':'')+'" cx="'+px+'" cy="'+py+'" r="'+(points.length===1?5:3.3)+'"/></g>';
+  }).join("");
+  node.innerHTML='<svg class="chart" viewBox="0 0 '+w+' '+h+'" aria-label="'+(risk?'月度延迟率趋势':'月度销售额趋势，m 表示百万雷亚尔')+'">'+grid+xlabels+'<path class="line'+(risk?' risk':'')+'" d="'+path+'"/>'+dots+'</svg><p class="readout" aria-live="polite"></p>';
+  const target=node.querySelector(".readout");
+  target.textContent=live[live.length-1].detail;
+  node.querySelectorAll("[data-index]").forEach(g=>{
+    const show=()=>target.textContent=points[Number(g.dataset.index)].detail;
+    ["pointerenter","focus","click"].forEach(event=>g.addEventListener(event,show));
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show()}});
+  });
+}
+function table(id,rows){$(id).innerHTML=rows.map(([head,...cells])=>'<tr><th scope="row">'+esc(head)+'</th>'+cells.map(c=>'<td>'+esc(c)+'</td>').join("")+'</tr>').join("")}
+let pointsSales,pointsLate, sortIndex=1,sortDirection=-1;
+function renderTrends(){trend("sales-trend",pointsSales);trend("late-trend",pointsLate,{risk:true})}
+function overview(){
+  const month=$("month").value,state=$("state").value;
+  const filtered=series.filter(r=>(!month||r.month===month)&&(!state||r.state===state));
+  const g=sum(filtered), description=(month||"全部月份")+" · "+(state||"全部州");
+  $("scope").textContent="当前范围："+description;
+  $("logistics-scope").textContent=description+"（与经营总览联动）";
+  cards("overview-kpis",[
+    ["已送达订单量",integer(g[0]),"按订单 ID 去重"],["商品销售额",brl(g[0]?g[1]:null),"不含运费"],
+    ["平均订单金额",brl(div(g[2],g[0])),"含运费金额 / 已送达订单"],["延迟率",pct(div(g[4],g[3])),"仅统计日期完整订单",true]
+  ]);
+  const perState=states.map(s=>[s,sum(filtered.filter(r=>r.state===s))]).filter(r=>r[1][0]);
+  bars("states",sortBy(perState.map(([s,v])=>[s,v[1]]),1).slice(0,6),brl,{choose:s=>{$("state").value=s;overview();$("state").focus()}});
+  cards("logistics-kpis",[
+    ["平均配送天数",number(div(g[5],g[6])),"从下单到实际送达"],["延迟订单量",integer(g[4]),"实际送达晚于预计",true],
+    ["有效履约订单",integer(g[3]),"实际及预计日期完整"],["平均评分",number(div(g[7],g[8])),"满分 5 · 已送达且有评分"]
+  ]);
+  bars("ratings",[["准时订单",div(g[11],g[12])],["延迟订单",div(g[9],g[10]),"risk"]],number,{baseline:5});
+  table("delivery-table",perState.filter(r=>r[1][3]).sort((a,b)=>b[1][4]/b[1][3]-a[1][4]/a[1][3]).map(([s,v])=>[s,integer(v[3]),integer(v[4]),pct(div(v[4],v[3])),number(div(v[5],v[6]))]));
+  const monthly=(month?[month]:months).map(m=>[m,sum(filtered.filter(r=>r.month===m))]);
+  pointsSales=monthly.map(([label,v])=>({label,value:v[0]?v[1]:null,detail:label+" · "+brl(v[0]?v[1]:null)+" · 已送达 "+integer(v[0])+" 单"}));
+  pointsLate=monthly.map(([label,v])=>({label,value:div(v[4],v[3]),detail:label+" · "+pct(div(v[4],v[3]))+" · "+integer(v[4])+" 延迟 / "+integer(v[3])+" 有效订单"}));
+  renderTrends();
+}
+function customers(){
+  const rows=rfm.filter(r=>!$("segment").value||r[0]===$("segment").value);
+  const count=rows.reduce((n,r)=>n+r[1],0), money=rows.reduce((n,r)=>n+r[2],0);
+  cards("rfm-kpis",[["分层客户",integer(count),"全期 RFM 快照"],["高价值客户",integer(rows.find(r=>r[0]===order[0])?.[1]??0),"当前分层范围"],["累计消费",brl(money),"含运费"],["人均累计消费",brl(div(money,count)),"按客户去重"]]);
+  bars("rfm-count",rows.map(([n,c])=>[n,c,n===order[3]?"risk":""]),integer);
+  bars("rfm-spend",rows.map(([n,c,s])=>[n,div(s,c)]),brl,{color:"blue"});
+}
+function products(){
+  const category=$("category").value, rows=product.filter(r=>!category||r[0]===category);
+  const total=i=>rows.reduce((a,r)=>a+r[i],0);
+  cards("product-kpis",[["商品销售额",brl(total(1)),"不含运费"],["商品销量",integer(total(2)),"按商品明细行计数"],["品类订单量",integer(category?total(3):full[0]),"按订单去重"]]);
+  bars("product-sales",sortBy(rows,1).slice(0,10).map(r=>[r[0],r[1]]),brl);
+  bars("product-volume",sortBy(rows,2).slice(0,10).map(r=>[r[0],r[2]]),integer,{color:"blue"});
+  document.querySelectorAll("[data-sort]").forEach(th=>{
+    const active=Number(th.dataset.sort)===sortIndex;
+    th.setAttribute("aria-sort",active?(sortDirection<0?"descending":"ascending"):"none");
+    const button=th.querySelector("button");
+    button.textContent=button.textContent.replace(/ [↑↓]$/,"")+(active?(sortDirection<0?" ↓":" ↑"):"");
+  });
+  table("product-table",rows.slice().sort((a,b)=>sortDirection*(sortIndex===0?a[0].localeCompare(b[0]):a[sortIndex]-b[sortIndex])||a[0].localeCompare(b[0])).map(([n,s,v,o])=>[n,brl(s),integer(v),integer(o)]));
+}
+const sp=sum(series.filter(r=>r.state==="SP")),hv=rfm.find(r=>r[0]===order[0]),top=sortBy(product,1)[0],popular=sortBy(product,2)[0];
+note("state-note","圣保罗州（SP）贡献约 "+(100*sp[1]/full[1]).toFixed(1)+"% 的商品销售额。");
+note("rfm-note","高价值客户共 "+integer(hv[1])+" 人，人均累计消费 "+brl(hv[2]/hv[1])+"。");
+note("product-note",top[0]+" 销售额第一（"+brl(top[1])+"），"+popular[0]+" 销量第一（"+integer(popular[2])+" 件）。");
+note("rating-note","延迟订单均分 "+number(div(full[9],full[10]))+"，准时订单均分 "+number(div(full[11],full[12]))+"。这是描述性关联，不代表因果。");
+for(const id of ["month","state"])$(id).addEventListener("change",overview);
+$("reset").addEventListener("click",()=>{$("month").value="";$("state").value="";overview()});
+$("segment").addEventListener("change",customers);
+$("category").addEventListener("change",products);
+document.querySelectorAll("[data-sort]").forEach(th=>th.querySelector("button").addEventListener("click",()=>{
+  const next=Number(th.dataset.sort);sortDirection=next===sortIndex?-sortDirection:next===0?1:-1;sortIndex=next;products();
+}));
+overview();customers();products();
+let timer;window.addEventListener("resize",()=>{clearTimeout(timer);timer=setTimeout(renderTrends,80)});
+})();
+</script>
+</body>
+</html>
